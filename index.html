@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Voice Lab</h1>
+      <div class="header-controls">
+        <button id="mic-btn" class="mic-off" aria-label="Toggle microphone">
+          <span class="mic-icon">&#9679;</span>
+          <span class="mic-label">Start</span>
+        </button>
+        <label class="monitor-toggle">
+          <input type="checkbox" id="monitor-cb">
+          <span>Monitor</span>
+        </label>
+      </div>
+    </header>
+
+    <section id="analysis-grid">
+      <div class="panel" id="panel-pitch">
+        <h2>Pitch Contour</h2>
+        <canvas id="cv-pitch" width="400" height="160"></canvas>
+        <div class="panel-readout" id="pitch-readout">— Hz</div>
+      </div>
+      <div class="panel" id="panel-spectrogram">
+        <h2>Spectrogram</h2>
+        <canvas id="cv-spectrogram" width="400" height="160"></canvas>
+      </div>
+      <div class="panel" id="panel-formant">
+        <h2>Formant Map</h2>
+        <canvas id="cv-formant" width="400" height="160"></canvas>
+        <div class="panel-readout" id="formant-readout">F1: — F2: —</div>
+      </div>
+      <div class="panel" id="panel-harmonics">
+        <h2>Harmonic Series</h2>
+        <canvas id="cv-harmonics" width="400" height="160"></canvas>
+        <div class="panel-readout" id="harmonics-readout">HNR: —</div>
+      </div>
+      <div class="panel" id="panel-envelope">
+        <h2>Volume Envelope</h2>
+        <canvas id="cv-envelope" width="400" height="160"></canvas>
+        <div class="panel-readout" id="envelope-readout">— dB</div>
+      </div>
+      <div class="panel" id="panel-stats">
+        <h2>Voice Stats</h2>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-label">Rate</span><span class="stat-value" id="stat-rate">—</span><span class="stat-unit">syl/s</span></div>
+          <div class="stat"><span class="stat-label">Range</span><span class="stat-value" id="stat-range">—</span><span class="stat-unit">st</span></div>
+          <div class="stat"><span class="stat-label">Jitter</span><span class="stat-value" id="stat-jitter">—</span><span class="stat-unit">%</span></div>
+          <div class="stat"><span class="stat-label">Shimmer</span><span class="stat-value" id="stat-shimmer">—</span><span class="stat-unit">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="effects-rack">
+      <h2>Effects</h2>
+      <div class="effects-list">
+        <div class="effect" data-effect="pitch">
+          <label class="effect-toggle"><input type="checkbox" data-fx="pitch"><span>Pitch Shift</span></label>
+          <input type="range" min="-12" max="12" value="0" step="1" data-param="pitch:semitones">
+          <span class="param-value" data-display="pitch:semitones">0 st</span>
+        </div>
+        <div class="effect" data-effect="formant">
+          <label class="effect-toggle"><input type="checkbox" data-fx="formant"><span>Formant Shift</span></label>
+          <input type="range" min="-12" max="12" value="0" step="1" data-param="formant:semitones">
+          <span class="param-value" data-display="formant:semitones">0 st</span>
+        </div>
+        <div class="effect" data-effect="harmonizer">
+          <label class="effect-toggle"><input type="checkbox" data-fx="harmonizer"><span>Harmonizer</span></label>
+          <select data-param="harmonizer:interval">
+            <option value="3">3rd</option>
+            <option value="5">5th</option>
+            <option value="7">Octave</option>
+          </select>
+          <input type="range" min="0" max="100" value="50" step="1" data-param="harmonizer:mix">
+          <span class="param-value" data-display="harmonizer:mix">50%</span>
+        </div>
+        <div class="effect" data-effect="reverb">
+          <label class="effect-toggle"><input type="checkbox" data-fx="reverb"><span>Reverb</span></label>
+          <select data-param="reverb:type">
+            <option value="room">Small Room</option>
+            <option value="cathedral">Cathedral</option>
+            <option value="cave">Cave</option>
+          </select>
+          <input type="range" min="0" max="100" value="30" step="1" data-param="reverb:mix">
+          <span class="param-value" data-display="reverb:mix">30%</span>
+        </div>
+        <div class="effect" data-effect="robot">
+          <label class="effect-toggle"><input type="checkbox" data-fx="robot"><span>Robot</span></label>
+          <input type="range" min="50" max="500" value="150" step="10" data-param="robot:freq">
+          <span class="param-value" data-display="robot:freq">150 Hz</span>
+        </div>
+        <div class="effect" data-effect="whisper">
+          <label class="effect-toggle"><input type="checkbox" data-fx="whisper"><span>Whisper</span></label>
+          <input type="range" min="0" max="100" value="80" step="1" data-param="whisper:amount">
+          <span class="param-value" data-display="whisper:amount">80%</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://github.com/Noontech-ops/voice-lab">voice-lab</a> — real-time voice analysis and transformation
+    </footer>
+  </div>
+
+  <script src="analysis.js"></script>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
