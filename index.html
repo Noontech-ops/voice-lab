@@ -61,19 +61,29 @@
 
     <section id="effects-rack">
       <h2>Effects</h2>
+      <p class="effects-intro">Toggle effects on, then adjust with the sliders. Turn on Monitor to hear yourself.</p>
       <div class="effects-list">
         <div class="effect" data-effect="pitch">
-          <label class="effect-toggle"><input type="checkbox" data-fx="pitch"><span>Pitch Shift</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="pitch"><span>Pitch Shift</span></label>
+            <span class="effect-desc">Raise or lower your voice pitch by semitones</span>
+          </div>
           <input type="range" min="-12" max="12" value="0" step="1" data-param="pitch:semitones">
           <span class="param-value" data-display="pitch:semitones">0 st</span>
         </div>
         <div class="effect" data-effect="formant">
-          <label class="effect-toggle"><input type="checkbox" data-fx="formant"><span>Formant Shift</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="formant"><span>Formant Shift</span></label>
+            <span class="effect-desc">Change voice character without changing pitch</span>
+          </div>
           <input type="range" min="-12" max="12" value="0" step="1" data-param="formant:semitones">
           <span class="param-value" data-display="formant:semitones">0 st</span>
         </div>
         <div class="effect" data-effect="harmonizer">
-          <label class="effect-toggle"><input type="checkbox" data-fx="harmonizer"><span>Harmonizer</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="harmonizer"><span>Harmonizer</span></label>
+            <span class="effect-desc">Add a harmony note above your voice</span>
+          </div>
           <select data-param="harmonizer:interval">
             <option value="3">3rd</option>
             <option value="5">5th</option>
@@ -83,7 +93,10 @@
           <span class="param-value" data-display="harmonizer:mix">50%</span>
         </div>
         <div class="effect" data-effect="reverb">
-          <label class="effect-toggle"><input type="checkbox" data-fx="reverb"><span>Reverb</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="reverb"><span>Reverb</span></label>
+            <span class="effect-desc">Add room echo — from a small room to a cathedral</span>
+          </div>
           <select data-param="reverb:type">
             <option value="room">Small Room</option>
             <option value="cathedral">Cathedral</option>
@@ -93,12 +106,18 @@
           <span class="param-value" data-display="reverb:mix">30%</span>
         </div>
         <div class="effect" data-effect="robot">
-          <label class="effect-toggle"><input type="checkbox" data-fx="robot"><span>Robot</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="robot"><span>Robot</span></label>
+            <span class="effect-desc">Lock your voice to a single frequency for a robotic sound</span>
+          </div>
           <input type="range" min="50" max="500" value="150" step="10" data-param="robot:freq">
           <span class="param-value" data-display="robot:freq">150 Hz</span>
         </div>
         <div class="effect" data-effect="whisper">
-          <label class="effect-toggle"><input type="checkbox" data-fx="whisper"><span>Whisper</span></label>
+          <div class="effect-header">
+            <label class="effect-toggle"><input type="checkbox" data-fx="whisper"><span>Whisper</span></label>
+            <span class="effect-desc">Strip the tone from your voice, leaving only breath</span>
+          </div>
           <input type="range" min="0" max="100" value="80" step="1" data-param="whisper:amount">
           <span class="param-value" data-display="whisper:amount">80%</span>
         </div>
